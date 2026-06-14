@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Support — AI Customer Assistant</title>
+  <meta name="description" content="AI-powered customer support for Nexus Solutions" />
+
+  <!-- Google Fonts: Inter (body) + DM Sans (display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════
+       SIDEBAR — branding + session controls
+  ════════════════════════════════════════════ -->
+  <aside class="sidebar" role="complementary" aria-label="Support sidebar">
+
+    <!-- Logo -->
+    <div class="logo">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="28" height="28" rx="8" fill="url(#logoGrad)"/>
+          <path d="M8 14h4l2-5 4 10 2-5h4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366F1"/>
+              <stop offset="1" stop-color="#8B5CF6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">Nexus</span>
+        <span class="logo-tag">Support AI</span>
+      </div>
+    </div>
+
+    <!-- Status badge -->
+    <div class="status-card">
+      <div class="status-indicator online" aria-label="Online"></div>
+      <div class="status-text">
+        <span class="status-label">AI Assistant</span>
+        <span class="status-sub">Online · Ready to help</span>
+      </div>
+    </div>
+
+    <!-- Sidebar info cards -->
+    <div class="info-section">
+      <h3 class="info-heading">What I can help with</h3>
+      <ul class="help-list" role="list">
+        <li>Account & billing questions</li>
+        <li>Product features & how-tos</li>
+        <li>Technical troubleshooting</li>
+        <li>Plan upgrades & cancellations</li>
+        <li>Integration & API support</li>
+      </ul>
+    </div>
+
+    <!-- Controls -->
+    <div class="sidebar-controls">
+      <!-- Dark mode toggle -->
+      <button class="control-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span class="control-label">Theme</span>
+      </button>
+
+      <!-- Clear chat -->
+      <button class="control-btn danger" id="clearChat" aria-label="Clear conversation" title="Clear conversation">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/>
+          <path d="M10 11v6"/><path d="M14 11v6"/>
+          <path d="M9 6V4h6v2"/>
+        </svg>
+        <span class="control-label">Clear chat</span>
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <p class="sidebar-footer">Powered by OpenAI · Nexus Solutions © 2025</p>
+  </aside>
+
+  <!-- ════════════════════════════════════════════
+       MAIN CHAT PANEL
+  ════════════════════════════════════════════ -->
+  <main class="chat-panel" role="main">
+
+    <!-- Top bar (mobile logo + actions) -->
+    <header class="topbar">
+      <div class="topbar-logo">
+        <div class="logo-mark sm">
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="url(#logoGradMob)"/>
+            <path d="M8 14h4l2-5 4 10 2-5h4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logoGradMob" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366F1"/>
+                <stop offset="1" stop-color="#8B5CF6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span>Nexus Support</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggleMobile" aria-label="Toggle theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn danger" id="clearChatMobile" aria-label="Clear chat">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Chat message area -->
+    <div class="messages-area" id="messagesArea" role="log" aria-live="polite" aria-label="Chat messages">
+
+      <!-- Welcome state (shown when no messages yet) -->
+      <div class="welcome-state" id="welcomeState">
+        <div class="welcome-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="url(#welcomeGrad)"/>
+            <path d="M8 14h4l2-5 4 10 2-5h4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="welcomeGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366F1"/><stop offset="1" stop-color="#8B5CF6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h2 class="welcome-title">How can I help you today?</h2>
+        <p class="welcome-sub">Ask me anything about your account, our products, or technical issues. I'm here to help.</p>
+
+        <!-- Quick-start suggestion chips -->
+        <div class="suggestion-chips" role="list" aria-label="Suggested questions">
+          <button class="chip" role="listitem" data-msg="How do I reset my password?">Reset my password</button>
+          <button class="chip" role="listitem" data-msg="What plans do you offer and what's included?">View pricing plans</button>
+          <button class="chip" role="listitem" data-msg="I'm having trouble connecting the API. Can you help?">API troubleshooting</button>
+          <button class="chip" role="listitem" data-msg="How do I cancel my subscription?">Cancel subscription</button>
+          <button class="chip" role="listitem" data-msg="Can I export my data?">Export my data</button>
+          <button class="chip" role="listitem" data-msg="How do I add team members to my account?">Add team members</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input area -->
+    <div class="input-area">
+      <div class="input-wrapper" id="inputWrapper">
+        <textarea
+          id="userInput"
+          class="message-input"
+          placeholder="Type your question here…"
+          rows="1"
+          maxlength="2000"
+          aria-label="Your message"
+          aria-describedby="charCount"
+          autocomplete="off"
+          spellcheck="true"
+        ></textarea>
+
+        <div class="input-footer">
+          <span class="char-count" id="charCount" aria-live="polite">
+            <span id="charCurrent">0</span> / 2000
+          </span>
+          <button
+            class="send-btn"
+            id="sendBtn"
+            aria-label="Send message"
+            title="Send (Enter)"
+            disabled
+          >
+            <svg class="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
